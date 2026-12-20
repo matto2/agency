@@ -1,0 +1,67 @@
+/* How plain HTML looks on this site. Pages write bare elements inside <main><section>;
+   real components use Basecoat's classes (btn, card, field, item, avatar, badge);
+   long-form copy goes in class="typeset". */
+@layer base {
+  /* Sections: full-width bands with centered content.
+     Options: data-tone="muted | brand", data-width="article | text | form" */
+  main > section {
+    --width: 72rem;
+    padding-block: clamp(3rem, 7vw, 5rem);
+    padding-inline: max(1rem, calc((100% - var(--width)) / 2));
+    @apply bg-background text-foreground;
+
+    &[data-width="article"] { --width: 56rem; }
+    &[data-width="text"] { --width: 48rem; }
+    &[data-width="form"] { --width: 36rem; }
+
+    + section { @apply border-t; }
+    > * + * { @apply mt-6; }
+    > p { @apply max-w-2xl text-lg text-muted-foreground; }
+  }
+
+  main h1 {
+    @apply text-4xl font-semibold tracking-tight text-balance md:text-5xl;
+
+    small { @apply mt-2 block text-2xl text-primary md:text-3xl; }
+  }
+  main h2 { @apply text-3xl font-semibold tracking-tight text-balance; }
+  main h3 { @apply text-lg font-semibold; }
+  main h3 + p { @apply mt-2 text-muted-foreground; }
+
+  main a:not([class]):not(:has(img)) {
+    @apply font-medium text-primary underline underline-offset-4;
+  }
+}
+
+@layer components {
+  /* Layout helpers */
+  .columns {
+    @apply grid gap-6 sm:grid-cols-2;
+
+    &[data-cols="3"] { @apply md:grid-cols-3; }
+    &[data-cols="4"] { @apply grid-cols-2 sm:grid-cols-3 md:grid-cols-4; }
+  }
+  .cluster { @apply flex flex-wrap items-center gap-3; }
+
+  /* The pattern is a grid of squares, so each aspect ratio crops to whole rows */
+  .banner { @apply aspect-[2/1] w-full object-cover object-top md:aspect-[8/3] 2xl:aspect-[4/1]; }
+
+  /* Additions to Basecoat's card: linked cards, cover images, quotes with an author */
+  a.card { @apply transition-shadow hover:ring-primary; }
+  .card > img:first-child { @apply aspect-[4/3] w-full object-cover; }
+  .card > section { @apply flex-1; }
+  .card > footer { @apply gap-3; }
+  .card figcaption :is(strong, span) { @apply block; }
+  .card figcaption strong { @apply font-medium; }
+  .card figcaption span { @apply text-muted-foreground; }
+
+  /* Typeset: readable line length, brand links, and image rows */
+  .typeset {
+    --typeset-size: 1.0625rem;
+
+    :is(p, ul, ol, h2, h3, blockquote) { max-width: 68ch; }
+    a:not(.btn, :has(img)) { @apply text-primary; }
+    .columns { @apply mt-6 items-start; }
+    .columns :is(img, figure) { @apply mt-0 w-full; }
+  }
+}

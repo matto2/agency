@@ -1,16 +1,11 @@
 ---
-import LandingBase from "../layouts/LandingBase.astro";
-import Button from "../components/Button.astro";
+import Base from "../layouts/Base.astro";
 import { Image } from "astro:assets";
 import coffeeShop from "../assets/coffee-shop.jpg";
 import jackPhoto from "../assets/jack.webp";
 
 const title = "Websites for Santa Cruz Businesses | Matthew O’Leary";
 const description = "A custom Santa Cruz business website, up to 5 pages, with hosting, support, and revisions included.";
-
-// Shared container so every section aligns to the same left/right edges.
-const container = "max-w-4xl mx-auto px-6 md:px-8";
-const sectionY = "py-16 md:py-20";
 
 const offerItems = [
   "Up to 5 pages total: Home, About, Services, Contact, plus one extra page that fits your business.",
@@ -21,17 +16,14 @@ const offerItems = [
 
 const steps = [
   {
-    number: "01",
     title: "Quick call or Zoom.",
     body: "We'll talk through your business and what your website needs. If it's easier, I can send over a short Google Form to collect the details instead.",
   },
   {
-    number: "02",
     title: "I build the site.",
     body: "I handle the design, layout, copy direction, and setup.",
   },
   {
-    number: "03",
     title: "You launch with support.",
     body: "Once the site is live, hosting, updates, and support are already handled.",
   },
@@ -109,305 +101,126 @@ const faqs = [
 ];
 ---
 
-<LandingBase title={title} description={description}>
-  <!-- HERO -->
-  <section class={`pt-10 min-[960px]:pt-16 ${sectionY}`}>
-    <div class="max-w-7xl mx-auto px-6 md:px-8">
-      <div class="flex flex-col min-[960px]:flex-row items-center gap-10 min-[960px]:gap-16">
-        <div class="w-full min-[960px]:w-3/5 order-1 min-[960px]:order-2 animate-on-scroll">
-          <div class="aspect-square w-full overflow-hidden rounded-token">
-            <Image
-              src={coffeeShop}
-              alt="Small business owner working from a local coffee shop"
-              class="w-full h-full object-cover"
-              widths={[480, 768, 1024]}
-              sizes="(min-width: 960px) 60vw, 100vw"
-            />
-          </div>
-        </div>
-        <div class="w-full min-[960px]:w-2/5 order-2 min-[960px]:order-1 text-center min-[960px]:text-left">
-          <h1 class="text-stone-900 mb-4 leading-tight animate-on-scroll">
-            A new website for your Santa Cruz business.
-          </h1>
-          <div class="flex items-center justify-center min-[960px]:justify-start gap-3 mb-6 animate-on-scroll">
-            <p class="text-intro text-stone-900">
-              $99<span class="text-body font-medium text-stone-500">/month</span>
-            </p>
-            <span class="text-label font-semibold tracking-section uppercase bg-highlight text-ink px-3 py-1.5 translate-y-[5px]">
-              12-Month Plan
-            </span>
-          </div>
-          <p class="text-intro text-stone-600 mb-6 leading-relaxed animate-on-scroll">
-            For businesses that don&rsquo;t have a site yet, or already have a Wix, WordPress, or Squarespace site that needs updating but just feels like one more thing on your plate.
-          </p>
-          <p class="text-intro text-stone-600 mb-8 leading-relaxed animate-on-scroll">
-            Up to 5 pages, built to be fast, secure, accessible, and ready to convert — with hosting, support, and basic revisions included.
-          </p>
-          <div class="flex justify-center min-[960px]:justify-start animate-on-scroll">
-            <a href="#consultation" class="w-full sm:w-auto">
-              <Button text="Get your free consultation" class="w-full" />
-            </a>
-          </div>
-        </div>
-      </div>
+<Base title={title} description={description} hideNav>
+  <section class="grid items-center gap-10 md:grid-cols-2 md:gap-16">
+    <div class="flex flex-col items-start gap-6">
+      <h1>A new website for your Santa Cruz business.</h1>
+      <p class="cluster">
+        <span class="text-3xl font-semibold">$99<span class="text-base font-normal text-muted-foreground">/month</span></span>
+        <span class="badge">12-Month Plan</span>
+      </p>
+      <p class="text-lg text-muted-foreground">
+        For businesses that don&rsquo;t have a site yet, or already have a Wix, WordPress, or Squarespace site that needs updating but just feels like one more thing on your plate.
+      </p>
+      <p class="text-lg text-muted-foreground">
+        Up to 5 pages, built to be fast, secure, accessible, and ready to convert — with hosting, support, and basic revisions included.
+      </p>
+      <a href="#consultation" class="btn" data-size="lg">Get your free consultation</a>
     </div>
+    <Image
+      src={coffeeShop}
+      alt="Small business owner working from a local coffee shop"
+      widths={[480, 768, 1024]}
+      sizes="(min-width: 768px) 50vw, 100vw"
+      loading="eager"
+      class="mt-0 aspect-square w-full rounded-xl object-cover"
+    />
   </section>
 
-  <!-- THE OFFER -->
-  <section class={sectionY}>
-    <div class={container}>
-      <div class="text-center">
-        <p class="text-label-lg font-semibold tracking-section uppercase text-band mb-4 animate-on-scroll">
-          The Offer
-        </p>
-        <h2 class="mb-3 animate-on-scroll">
-          One offer. Clear scope. No surprises.
-        </h2>
-        <p class="text-body text-stone-600 mb-12 animate-on-scroll">
-          This is a website package for local businesses that want something professional, without a drawn-out process.
-        </p>
-      </div>
-
-      <div class="bg-bg border border-rule rounded-token p-8 md:p-10 animate-on-scroll">
-        <p class="text-label-lg font-semibold tracking-section uppercase text-band mb-6">
-          Included
-        </p>
-
-        <ul class="space-y-4 mb-8">
-          {offerItems.map((item) => (
-            <li class="flex items-start gap-3">
-              <svg
-                class="w-6 h-6 text-band flex-shrink-0 mt-0.5"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-              </svg>
-              <span class="text-stone-600">{item}</span>
-            </li>
-          ))}
+  <section data-tone="muted" data-width="text">
+    <h2>One offer. Clear scope. No surprises.</h2>
+    <p>
+      This is a website package for local businesses that want something professional, without a drawn-out process.
+    </p>
+    <div class="card">
+      <header><h3>Included</h3></header>
+      <section class="typeset">
+          <ul>
+          {offerItems.map((item) => <li>{item}</li>)}
         </ul>
-
-        <p class="text-stone-600 border-t border-stone-200 pt-6">
+        <p>
           If you want your website handled and off your plate, this is a solid fit.
         </p>
-
-        <a href="#consultation" class="block mt-8">
-          <Button text="Get your free consultation" class="w-full" />
-        </a>
-      </div>
+      </section>
+      <footer><a href="#consultation" class="btn w-full" data-size="lg">Get your free consultation</a></footer>
     </div>
   </section>
 
-  <!-- HAPPY CUSTOMERS -->
-  <section class={`${sectionY} bg-stone-100/50`}>
-    <div class={container}>
-      <p class="text-label-lg font-semibold tracking-section uppercase text-band mb-4 text-center animate-on-scroll">
-        Testimonials
-      </p>
-      <h2 class="text-center mb-12 animate-on-scroll">
-        Happy Customers
-      </h2>
+  <section data-width="text">
+    <h2>Happy Customers</h2>
+    <figure class="card">
+      <section>
+        <blockquote>
+          &ldquo;Matt did a great job designing my photography website a couple of years ago. He&rsquo;s talented and responsive and I wouldn&rsquo;t hesitate to recommend him.&rdquo;
+        </blockquote>
+      </section>
+      <footer>
+        <span class="avatar" data-size="lg"><Image src={jackPhoto} alt="" width={144} height={144} /></span>
+        <figcaption>
+          <strong>Jack Pitts</strong>
+          <a href="https://jackpittsphoto.com/" target="_blank">jackpittsphoto.com</a>
+        </figcaption>
+      </footer>
+    </figure>
+    <p>
+      Jack Pitts Photography is a customer on the web design, hosting, and maintenance plan.
+      Also see: <a href="https://walksantacruz.com" target="_blank">Walk Santa Cruz</a> — walksantacruz.com
+    </p>
+  </section>
 
-      <div class="max-w-2xl mx-auto">
-        <div class="relative bg-bg border border-rule rounded-token p-8 md:p-10 animate-on-scroll">
-          <svg class="absolute top-6 right-6 w-8 h-8 text-band rotate-180" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"></path>
-          </svg>
+  <section id="how-it-works" data-tone="muted" data-width="text">
+    <h2>No matter where you&rsquo;re starting from, here&rsquo;s how the process goes.</h2>
+    <ol class="typeset list-decimal ps-6">
+      {steps.map((step) => <li><strong>{step.title}</strong> {step.body}</li>)}
+    </ol>
+  </section>
 
-          <p class="text-body text-stone-700 italic leading-relaxed mb-6">
-            &ldquo;Matt did a great job designing my photography website a couple of years ago. He&rsquo;s talented and responsive and I wouldn&rsquo;t hesitate to recommend him.&rdquo;
-          </p>
-
-          <div class="flex items-center gap-4">
-            <Image
-              src={jackPhoto}
-              alt="Jack Pitts"
-              class="w-14 h-14 rounded-token object-cover flex-shrink-0"
-            />
-            <div>
-              <p class="font-medium text-stone-900">&mdash; Jack Pitts</p>
-              <a
-                href="https://jackpittsphoto.com/"
-                target="_blank"
-                class="text-label-lg text-band hover:text-ink transition-colors"
-              >
-                https://jackpittsphoto.com/
-              </a>
-            </div>
-          </div>
-
-          <p class="text-label-lg text-stone-500 border-t border-stone-200 mt-6 pt-6">
-            Jack Pitts Photography is a customer on the web design, hosting, and maintenance plan.
-          </p>
-        </div>
-
-        <p class="text-center text-label-lg text-stone-500 mt-6 animate-on-scroll">
-          Also see:
-          <a
-            href="https://walksantacruz.com"
-            target="_blank"
-            class="text-band hover:text-ink font-medium transition-colors"
-          >
-            Walk Santa Cruz
-          </a>
-          — walksantacruz.com
-        </p>
-      </div>
+  <section data-width="text">
+    <h2>A Few Questions You Might Have</h2>
+    <div class="typeset">
+      {faqs.map((faq) => (
+        <>
+          <h3>{faq.q}</h3>
+          <p>{faq.a}</p>
+        </>
+      ))}
     </div>
   </section>
 
-  <!-- HOW IT WORKS -->
-  <section id="how-it-works" class={`${sectionY} scroll-mt-8`}>
-    <div class={container}>
-      <p class="text-label-lg font-semibold tracking-section uppercase text-band mb-4 text-center animate-on-scroll">
-        How It Works
-      </p>
-      <h2 class="text-center mb-12 animate-on-scroll">
-        No matter where you&rsquo;re starting from, here&rsquo;s how the process goes.
-      </h2>
-
-      <div class="space-y-8">
-        {steps.map((step) => (
-          <div class="flex gap-6 items-start animate-on-scroll">
-            <span class="font-medium text-card-title text-band flex-shrink-0 w-16">
-              {step.number}
-            </span>
-            <div>
-              <h3 class="mb-1">{step.title}</h3>
-              <p class="text-stone-600 leading-relaxed">{step.body}</p>
-            </div>
-          </div>
-        ))}
-      </div>
+  <section id="consultation" data-width="form">
+    <h2>Get Your Free Consultation</h2>
+    <p>
+      Tell me a bit about your business and I&rsquo;ll follow up to talk through the next step.
+    </p>
+  <form name="website consultation" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="fieldset">
+    <p class="hidden">
+      <label>Don&rsquo;t fill this out if you&rsquo;re human: <input name="bot-field" /></label>
+    </p>
+    <div class="field">
+      <label for="ws-name">Name</label>
+      <input id="ws-name" type="text" name="name" required />
     </div>
-  </section>
-
-  <!-- FAQ -->
-  <section class={`${sectionY} bg-stone-100/50`}>
-    <div class={container}>
-      <p class="text-label-lg font-semibold tracking-section uppercase text-band mb-4 text-center animate-on-scroll">
-        FAQ
-      </p>
-      <h2 class="text-center mb-12 animate-on-scroll">
-        A Few Questions You Might Have
-      </h2>
-
-      <div class="divide-y divide-stone-200">
-        {faqs.map((faq) => (
-          <div class="py-6 animate-on-scroll">
-            <h3 class="mb-2">{faq.q}</h3>
-            <p class="text-stone-600 leading-relaxed">{faq.a}</p>
-          </div>
-        ))}
-      </div>
+    <div class="field">
+      <label for="ws-business">Business Name</label>
+      <input id="ws-business" type="text" name="business" required />
     </div>
-  </section>
-
-  <!-- CONSULTATION FORM -->
-  <section id="consultation" class={`${sectionY} scroll-mt-8`}>
-    <div class={container}>
-      <div class="text-center">
-        <p class="text-label-lg font-semibold tracking-section uppercase text-band mb-4 animate-on-scroll">
-          Get Started
-        </p>
-        <h2 class="mb-4 animate-on-scroll">
-          Get Your Free Consultation
-        </h2>
-        <p class="text-body text-stone-600 mb-10 animate-on-scroll">
-          Tell me a bit about your business and I&rsquo;ll follow up to talk through the next step.
-        </p>
-      </div>
-
-      <div class="max-w-2xl mx-auto animate-on-scroll">
-        <form
-          name="website consultation"
-          method="POST"
-          netlify-honeypot="bot-field"
-          data-netlify="true"
-          class="flex flex-col gap-6"
-        >
-          <p class="hidden">
-            <label>
-              Don&rsquo;t fill this out if you&rsquo;re human: <input name="bot-field" />
-            </label>
-          </p>
-
-          <div>
-            <label for="ws-name" class="field-label">Name</label>
-            <input
-              id="ws-name"
-              type="text"
-              name="name"
-              class="field"
-              required
-            />
-          </div>
-
-          <div>
-            <label for="ws-business" class="field-label">Business Name</label>
-            <input
-              id="ws-business"
-              type="text"
-              name="business"
-              class="field"
-              required
-            />
-          </div>
-
-          <div>
-            <label for="ws-email" class="field-label">Email</label>
-            <input
-              id="ws-email"
-              type="email"
-              name="email"
-              class="field"
-              required
-            />
-          </div>
-
-          <div>
-            <label for="ws-phone" class="field-label">Phone</label>
-            <input
-              id="ws-phone"
-              type="tel"
-              name="phone"
-              class="field"
-              required
-            />
-          </div>
-
-          <div>
-            <label for="ws-current-site" class="field-label">Current website (if you have one)</label>
-            <input
-              id="ws-current-site"
-              type="text"
-              name="current_site"
-              class="field"
-            />
-          </div>
-
-          <div>
-            <label for="ws-message" class="field-label">Anything else?</label>
-            <textarea
-              id="ws-message"
-              name="message"
-              rows="4"
-              class="field resize-y"
-            ></textarea>
-          </div>
-
-          <div>
-            <button
-              type="submit"
-              class="btn-primary w-full"
-            >
-              Send
-            </button>
-          </div>
-        </form>
-      </div>
+    <div class="field">
+      <label for="ws-email">Email</label>
+      <input id="ws-email" type="email" name="email" required />
     </div>
+    <div class="field">
+      <label for="ws-phone">Phone</label>
+      <input id="ws-phone" type="tel" name="phone" required />
+    </div>
+    <div class="field">
+      <label for="ws-current-site">Current website (if you have one)</label>
+      <input id="ws-current-site" type="text" name="current_site" />
+    </div>
+    <div class="field">
+      <label for="ws-message">Anything else?</label>
+      <textarea id="ws-message" name="message" rows="4"></textarea>
+    </div>
+    <button type="submit" class="btn" data-size="lg">Send</button>
+  </form>
   </section>
-</LandingBase>
+</Base>

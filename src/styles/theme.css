@@ -1,0 +1,26 @@
+/* Theme: token values only. Anything not listed here is stock Basecoat. */
+:root {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* Sampled from the hero pattern */
+  --primary: #444cf7;
+  --primary-foreground: #ffffff;
+  --ring: #444cf7;
+  --brand: #13006c;
+  --brand-foreground: #ffffff;
+}
+
+/* A brand section re-themes itself, so buttons and text inside need no special classes.
+   These are the --color-* names because Basecoat resolves them once, on :root. */
+[data-tone="brand"] {
+  --color-background: var(--brand);
+  --color-foreground: var(--brand-foreground);
+  --color-muted: color-mix(in oklab, var(--brand), white 15%);
+  --color-muted-foreground: color-mix(in oklab, var(--brand), white 80%);
+  --color-border: color-mix(in oklab, var(--brand), white 35%);
+}
+
+[data-tone="muted"] {
+  --color-background: var(--muted);
+  --color-muted-foreground: color-mix(in oklab, var(--muted-foreground), var(--foreground) 20%); /* keeps AA contrast on grey */
+}

@@ -1,41 +1,31 @@
 ---
-import Base from "../../layouts/Base.astro";
-import ThinnerContent from "../../components/ThinnerContent.astro";
+import Work from "../../layouts/Work.astro";
 import { Image } from "astro:assets";
 import jack from "../../assets/jack.png";
-import Back from "../../components/Back.astro";
 
 const title = "Jack Pitts Photography";
 ---
 
-<Base title="Jack Pitts Photography">
-  <ThinnerContent>
-    <section class="mb-8">
-      <h1 class="my-8">{title}</h1>
-      <a href="https://jackpittsphoto.com">
-        <Image src={jack} alt="Jack Pitts Photography" class="mb-8 rounded-token" />
-      </a>
-      <p class="mb-6">
-        For this project, I had the pleasure of designing and developing a
-        custom website for Jack Pitts, a talented photographer based in San
-        Francisco. The site showcases his stunning photography through a clean,
-        modern design that emphasizes his portfolio with full-screen galleries
-        and seamless navigation. Using Astro and Tailwind CSS, I created a fast,
-        responsive website optimized for both desktop and mobile viewing. The
-        project was especially rewarding as it allowed me to bring Jack&rsquo;s
-        creative vision to life while ensuring a smooth user experience.
-        Throughout the process, I collaborated closely with Jack to ensure that
-        the design matched his aesthetic and professional goals.
-      </p>
-      <p class="mb-6">
-        Visit the site:
-        <a
-          href="https://jackpittsphoto.com/"
-          class="text-band hover:text-ink hover:underline"
-          >Jack Pitts Photography</a
-        >.
-      </p>
-    </section>
-    <Back next="/work/california-magazine" />
-  </ThinnerContent>
-</Base>
+<Work title={title} next="/work/california-magazine">
+  <a href="https://jackpittsphoto.com">
+    <Image src={jack} alt="Jack Pitts Photography" />
+  </a>
+  <p>
+    For this project, I had the pleasure of designing and developing a
+    custom website for Jack Pitts, a talented photographer based in San
+    Francisco. The site showcases his stunning photography through a clean,
+    modern design that emphasizes his portfolio with full-screen galleries
+    and seamless navigation. Using Astro and Tailwind CSS, I created a fast,
+    responsive website optimized for both desktop and mobile viewing. The
+    project was especially rewarding as it allowed me to bring Jack&rsquo;s
+    creative vision to life while ensuring a smooth user experience.
+    Throughout the process, I collaborated closely with Jack to ensure that
+    the design matched his aesthetic and professional goals.
+  </p>
+  <p>
+    Visit the site: <a
+      href="https://jackpittsphoto.com/"
+      >Jack Pitts Photography</a
+    >.
+  </p>
+</Work>

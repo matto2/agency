@@ -1,34 +1,25 @@
 ---
-import Base from "../../layouts/Base.astro";
-import ThinnerContent from "../../components/ThinnerContent.astro";
-import Back from "../../components/Back.astro";
+import Work from "../../layouts/Work.astro";
 import { Image } from "astro:assets";
 import mcdillLogo from "../../assets/mcdill-logo.png";
 
 const title = "McDill — Design Manager";
 ---
 
-<Base title={title}>
-  <ThinnerContent>
-    <section class="mb-8">
-      <h1 class="my-8">{title}</h1>
+<Work title={title} next="/work/westmarine">
+  <div class="not-typeset flex justify-center rounded-xl border p-12">
+    <Image src={mcdillLogo} alt="McDill Associates" class="w-full max-w-sm" />
+  </div>
 
-      <div class="bg-white rounded-token p-12 mb-8 flex items-center justify-center border border-stone-100">
-        <Image src={mcdillLogo} alt="McDill Associates" class="max-w-sm w-full" />
-      </div>
+  <p>
+    McDill Associates was a full-service marketing and design agency on the Central Coast, deeply embedded in the fresh produce and agricultural industry. Clients included California Giant Berry Farms, Tanimura &amp; Antle, Litehouse Foods, and Martinelli's — brands with national retail distribution and real trade-show presence at PMA Fresh Summit.
+  </p>
 
-      <p class="mb-6">
-        McDill Associates was a full-service marketing and design agency on the Central Coast, deeply embedded in the fresh produce and agricultural industry. Clients included California Giant Berry Farms, Tanimura &amp; Antle, Litehouse Foods, and Martinelli's — brands with national retail distribution and real trade-show presence at PMA Fresh Summit.
-      </p>
+  <p>
+    As Design Manager, I led a team of designers across campaigns that spanned packaging, retail POS, trade-show graphics, direct mail, and microsites. The work was integrated — a produce launch might involve a PMA booth, a retail display system, a direct mail piece, and a microsite all hitting simultaneously — so keeping creative consistent across deliverables and deadlines was the job.
+  </p>
 
-      <p class="mb-6">
-        As Design Manager, I led a team of designers across campaigns that spanned packaging, retail POS, trade-show graphics, direct mail, and microsites. The work was integrated — a produce launch might involve a PMA booth, a retail display system, a direct mail piece, and a microsite all hitting simultaneously — so keeping creative consistent across deliverables and deadlines was the job.
-      </p>
-
-      <p class="mb-6">
-        I managed designer assignments, reviewed work against brand standards, coordinated with print and production vendors, and served as the day-to-day creative point of contact for clients. The produce industry moves fast — seasonal campaigns have hard windows — so the team had to be organized and the work had to be right the first time.
-      </p>
-    </section>
-    <Back next="/work/westmarine" />
-  </ThinnerContent>
-</Base>
+  <p>
+    I managed designer assignments, reviewed work against brand standards, coordinated with print and production vendors, and served as the day-to-day creative point of contact for clients. The produce industry moves fast — seasonal campaigns have hard windows — so the team had to be organized and the work had to be right the first time.
+  </p>
+</Work>

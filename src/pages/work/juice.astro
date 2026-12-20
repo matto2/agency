@@ -1,41 +1,34 @@
 ---
-import Base from "../../layouts/Base.astro";
-import ThinnerContent from "../../components/ThinnerContent.astro";
+import Work from "../../layouts/Work.astro";
 import { Image } from "astro:assets";
 import juice from "../../assets/juice.png";
-import Back from "../../components/Back.astro";
 
 const title = "The Juice Magazine";
 ---
 
-<Base title="Juice Magazine">
-  <ThinnerContent>
-    <h1 class="my-8">{title}</h1>
-    <Image src={juice} alt="juice magazines image" class="mb-8 rounded-token" />
-    <p class="mb-6">
-      When Desktop Publishing, Zines, and Surfing collided they formed the Juice
-      Magazine! As co-founder (along with Eric Mitchell) I learned a ton about
-      design, surf photography, the surf-biz, and what it takes to run a small
-      ad-supported publication.
-    </p>
-    <h4 class="mt-6 mb-2">Overview</h4>
-    <p class="mb-2">
-      Directly from our media kit: "The Juice is Northern California&rsquo;s Surf
-      Magazine. Published 4 times a year by O-M productions in Santa Cruz, we
-      are in our sixth year. The Juice is a quality publication concentrating on
-      the high performance, professional, and recreational surfing found in this
-      wave-rich part of California. Our editorial features the region&rsquo;s hottest
-      surfers in action photos and interviews. We feature travel articles, and
-      crossover sports like snowboarding and skateboarding. Also inside are
-      timely surf news issues as well as fictional stories. Currently we print
-      over 5000 issues which are distributed free at quality surf shops in
-      Northern California."
-    </p>
-    <p class="mt-6 mb-2">
-      See the covers and read more about The Juice at{" "}
-      <a href="https://norcaljuice.wiki/" target="_blank" rel="noopener" class="text-band hover:text-ink hover:underline">norcaljuice.wiki</a>.
-    </p>
-
-    <Back next="/work/westmarine" />
-  </ThinnerContent>
-</Base>
+<Work title={title} next="/work/westmarine">
+  <Image src={juice} alt="juice magazines image" />
+  <p>
+    When Desktop Publishing, Zines, and Surfing collided they formed the Juice
+    Magazine! As co-founder (along with Eric Mitchell) I learned a ton about
+    design, surf photography, the surf-biz, and what it takes to run a small
+    ad-supported publication.
+  </p>
+  <h2>Overview</h2>
+  <p>
+    Directly from our media kit: "The Juice is Northern California&rsquo;s Surf
+    Magazine. Published 4 times a year by O-M productions in Santa Cruz, we
+    are in our sixth year. The Juice is a quality publication concentrating on
+    the high performance, professional, and recreational surfing found in this
+    wave-rich part of California. Our editorial features the region&rsquo;s hottest
+    surfers in action photos and interviews. We feature travel articles, and
+    crossover sports like snowboarding and skateboarding. Also inside are
+    timely surf news issues as well as fictional stories. Currently we print
+    over 5000 issues which are distributed free at quality surf shops in
+    Northern California."
+  </p>
+  <p>
+    See the covers and read more about The Juice at{" "}
+    <a href="https://norcaljuice.wiki/" target="_blank" rel="noopener">norcaljuice.wiki</a>.
+  </p>
+</Work>

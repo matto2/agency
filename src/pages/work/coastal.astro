@@ -1,36 +1,26 @@
 ---
-import Base from "../../layouts/Base.astro";
-import ThinnerContent from "../../components/ThinnerContent.astro";
+import Work from "../../layouts/Work.astro";
 import { Image } from "astro:assets";
 import coastal2 from "../../assets/coastal2.png";
-import Back from "../../components/Back.astro";
 
 const title = "Coastal Nature Guides";
 ---
 
-<Base title="Coastal Nature Guides">
-  <ThinnerContent>
-    <section class="mb-8">
-      <h1 class="my-8">{title}</h1>
-      <Image src={coastal2} alt="coastal image" class="mb-8 rounded-token" />
-      <p class="mb-6">
-        Coastal Nature Guides is a work-in-progress - full website coming soon!
-        When finished the site will offer unforgettable experiences led by
-        highly experienced guides with deep knowledge of Monterey County and Big
-        Sur. These vast areas feature unique landscapes with countless places to
-        explore. Operated by the same team that runs
-        <a
-          href="https://www.bigsurfadventures.com/"
-          target="_blank"
-          class="text-band hover:text-ink hover:underline"
-          >Big Surf Adventures</a
-        >.
-      </p>
-      <p class="mb-6">
-        My role so far has been to create an online presence for the site, and I
-        also designed the logo.
-      </p>
-    </section>
-    <Back next="/work/linguid" />
-  </ThinnerContent>
-</Base>
+<Work title={title} next="/work/linguid">
+  <Image src={coastal2} alt="coastal image" />
+  <p>
+    Coastal Nature Guides is a work-in-progress - full website coming soon!
+    When finished the site will offer unforgettable experiences led by
+    highly experienced guides with deep knowledge of Monterey County and Big
+    Sur. These vast areas feature unique landscapes with countless places to
+    explore. Operated by the same team that runs <a
+      href="https://www.bigsurfadventures.com/"
+      target="_blank"
+      >Big Surf Adventures</a
+    >.
+  </p>
+  <p>
+    My role so far has been to create an online presence for the site, and I
+    also designed the logo.
+  </p>
+</Work>

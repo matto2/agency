@@ -1,7 +1,5 @@
 ---
-import Base from "../../layouts/Base.astro";
-import ThinnerContent from "../../components/ThinnerContent.astro";
-import Back from "../../components/Back.astro";
+import Work from "../../layouts/Work.astro";
 import { Image } from "astro:assets";
 import glamorHero from "../../assets/SunQueen-Glamor2.jpg";
 import bottleFlat from "../../assets/SunQueen_Bottle_v5_OL.jpg";
@@ -13,220 +11,188 @@ import cartonSketch from "../../assets/Sunqueen_mockup2-1.jpg";
 const title = "Packaging Production";
 ---
 
-<Base title={title}>
-  <ThinnerContent>
-    <section class="mb-16">
+<Work title={title} next="/work/juice">
+  <Image
+    src={glamorHero}
+    alt="SunQueen mineral sunscreen packaging — glamour shot"
+  />
 
-      <!-- Header -->
-      <h1 class="my-8">{title}</h1>
+  <div>
+    <h2>Overview</h2>
+    <p>
+      A private label mineral sunscreen and skincare manufacturer contracted me to design and produce
+      three distinct print-ready packaging components for a new product line: an outer shipping carton,
+      a primary retail carton, and a wraparound bottle label. The work covered the full
+      design-to-production pipeline — from initial concept through FDA-compliant copy, dieline
+      adaptation, and final press-ready file delivery.
+    </p>
+    <p>
+      The engagement ran efficiently through three rounds of revisions per piece, finishing on
+      time and on budget. Client, manufacturer, and print vendors were all satisfied with the
+      final deliverables.
+    </p>
+  </div>
 
-      <!-- Hero -->
-      <Image
-        src={glamorHero}
-        alt="SunQueen mineral sunscreen packaging — glamour shot"
-        class="w-full rounded-token mb-10"
-      />
+  <div>
+    <h2>Challenge</h2>
+    <p>
+      The brief arrived with minimal source material: a low-resolution, non-vector logo file,
+      a Word document containing the FDA drug facts panel copy, and dielines supplied by the
+      printer. The only layout direction was a pair of the client's own hand-drawn sketches —
+      one for the bottle, one for the carton — marking out logo placement, callouts, and panel
+      copy in marker on notebook paper. There were no finished comps, no established type
+      system, and no production-ready artwork to work from.
+    </p>
 
-      <!-- Overview -->
-      <div class="max-w-3xl mb-12">
-        <h2 class="mb-4">Overview</h2>
-        <p class="mb-4 text-stone-700 leading-relaxed">
-          A private label mineral sunscreen and skincare manufacturer contracted me to design and produce
-          three distinct print-ready packaging components for a new product line: an outer shipping carton,
-          a primary retail carton, and a wraparound bottle label. The work covered the full
-          design-to-production pipeline — from initial concept through FDA-compliant copy, dieline
-          adaptation, and final press-ready file delivery.
-        </p>
-        <p class="text-stone-700 leading-relaxed">
-          The engagement ran efficiently through three rounds of revisions per piece, finishing on
-          time and on budget. Client, manufacturer, and print vendors were all satisfied with the
-          final deliverables.
-        </p>
-      </div>
+    <div class="columns">
+      <figure>
+        <Image
+          src={bottleSketch}
+          alt="Client's original hand-drawn sketch for the bottle label"
+        />
+        <figcaption>Starting sketch — bottle label</figcaption>
+      </figure>
+      <figure>
+        <Image
+          src={cartonSketch}
+          alt="Client's original hand-drawn sketch for the carton dieline layout"
+        />
+        <figcaption>Starting sketch — carton layout</figcaption>
+      </figure>
+    </div>
 
-      <!-- Challenge -->
-      <div class="max-w-3xl mb-12">
-        <h2 class="mb-4">Challenge</h2>
-        <p class="mb-4 text-stone-700 leading-relaxed">
-          The brief arrived with minimal source material: a low-resolution, non-vector logo file,
-          a Word document containing the FDA drug facts panel copy, and dielines supplied by the
-          printer. The only layout direction was a pair of the client's own hand-drawn sketches —
-          one for the bottle, one for the carton — marking out logo placement, callouts, and panel
-          copy in marker on notebook paper. There were no finished comps, no established type
-          system, and no production-ready artwork to work from.
-        </p>
+    <p>
+      All label copy — ingredient lists, usage instructions, warnings, and net weight — had to
+      meet FDA labeling requirements for cosmetic products. That meant accurate panel sizing,
+      compliant type sizes, and correct information hierarchy across two carton formats and a
+      cylinder wrap. Every layout decision had to serve both brand presentation and regulatory
+      compliance simultaneously.
+    </p>
+  </div>
 
-        <div class="grid sm:grid-cols-2 gap-6 mb-6">
-          <div>
-            <Image
-              src={bottleSketch}
-              alt="Client's original hand-drawn sketch for the bottle label"
-              class="w-full rounded-token border border-stone-200"
-            />
-            <p class="text-label text-stone-500 mt-2">Starting sketch — bottle label</p>
-          </div>
-          <div>
-            <Image
-              src={cartonSketch}
-              alt="Client's original hand-drawn sketch for the carton dieline layout"
-              class="w-full rounded-token border border-stone-200"
-            />
-            <p class="text-label text-stone-500 mt-2">Starting sketch — carton layout</p>
+  <div>
+    <h2>Deliverables</h2>
+    <div>
+      <figure>
+        <Image src={masterCarton} alt="Outer / Master Carton flat artwork" />
+        <figcaption><strong>Outer / Master Carton.</strong>{" "}
+          Shipping-spec carton for the 200 mL SKU. Printer dieline adaptation,
+          brand graphics, and information panels set to manufacturer spec.
+        </figcaption>
+      </figure>
+      <figure>
+        <Image src={primaryCarton} alt="Primary Retail Carton flat artwork" />
+        <figcaption><strong>Primary Retail Carton.</strong>{" "}
+          Consumer-facing retail carton with full brand treatment, FDA-compliant
+          information panel, and press-ready color separation.
+        </figcaption>
+      </figure>
+      <figure>
+        <Image src={bottleFlat} alt="Wraparound bottle label flat artwork" />
+        <figcaption><strong>Wraparound Bottle Label.</strong>{" "}
+          Wraparound label for the primary bottle. Designed to the exact cylinder
+          circumference with correct overlap and bleed for the label printer.
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div>
+    <h2>Process</h2>
+    <p>
+      Starting from the lo-res logo file and the client's two hand-drawn sketches, I rebuilt the
+      logo as clean vector art, built out the typographic system, established the color palette,
+      and adapted the printer's dielines for all three components. Regulatory copy from the
+      client's Word document was typeset with production precision — correct point sizes for
+      principal display panel requirements, accurate net content statements, and correctly
+      ordered ingredient lists.
+    </p>
+    <p>
+      Each piece went through three focused revision rounds. Feedback was incorporated cleanly
+      with no scope creep, and all files were supplied to the print vendors in their required
+      formats with correct color profiles, bleed, and trap settings.
+    </p>
+  </div>
+
+  <div>
+    <h2>3D Client Visualizations</h2>
+    <p>
+      Early in the project — before final art was complete — I built interactive 3D renderings
+      of the carton and bottle and delivered them to the client. These were not finished artwork;
+      they were visualization tools to help the client understand the spatial layout and panel
+      relationships before committing to a direction. Being able to rotate and inspect the
+      packaging in context made the review process faster and reduced the back-and-forth
+      that typically comes from evaluating flat print files alone.
+    </p>
+
+    <div>
+      <h3>Primary Carton — Interactive 3D</h3>
+      <div class="sq-carton-wrap not-typeset mt-4 overflow-hidden rounded-xl">
+        <div class="sq-stage" id="sq-stage">
+          <div class="sq-shadow"></div>
+          <div class="sq-cube" id="sq-cube">
+            <div class="sq-face sq-front"><img src="/sunqueen-carton/front.png" alt="Carton front panel"></div>
+            <div class="sq-face sq-back"><img src="/sunqueen-carton/back.png" alt="Carton back panel"></div>
+            <div class="sq-face sq-right"><img src="/sunqueen-carton/side1.png" alt="Carton side panel"></div>
+            <div class="sq-face sq-left"><img src="/sunqueen-carton/side2.png" alt="Carton side panel"></div>
+            <div class="sq-face sq-top"><img src="/sunqueen-carton/top.png" alt="Carton top panel"></div>
+            <div class="sq-face sq-bottom"><img src="/sunqueen-carton/bottom.png" alt="Carton bottom panel"></div>
           </div>
         </div>
-
-        <p class="text-stone-700 leading-relaxed">
-          All label copy — ingredient lists, usage instructions, warnings, and net weight — had to
-          meet FDA labeling requirements for cosmetic products. That meant accurate panel sizing,
-          compliant type sizes, and correct information hierarchy across two carton formats and a
-          cylinder wrap. Every layout decision had to serve both brand presentation and regulatory
-          compliance simultaneously.
-        </p>
       </div>
+      <p>Drag to rotate · Scroll to zoom</p>
+    </div>
 
-      <!-- Deliverables — full-width stacked -->
-      <div class="mb-12">
-        <h2 class="mb-6">Deliverables</h2>
-        <div class="space-y-10">
-          <div>
-            <Image src={masterCarton} alt="Outer / Master Carton flat artwork" class="w-full rounded-token" />
-            <p class="font-medium text-label-lg text-stone-700 mt-3">Outer / Master Carton</p>
-            <p class="text-label text-stone-500 mt-1">
-              Shipping-spec carton for the 200 mL SKU. Printer dieline adaptation,
-              brand graphics, and information panels set to manufacturer spec.
-            </p>
-          </div>
-          <div>
-            <Image src={primaryCarton} alt="Primary Retail Carton flat artwork" class="w-full rounded-token" />
-            <p class="font-medium text-label-lg text-stone-700 mt-3">Primary Retail Carton</p>
-            <p class="text-label text-stone-500 mt-1">
-              Consumer-facing retail carton with full brand treatment, FDA-compliant
-              information panel, and press-ready color separation.
-            </p>
-          </div>
-          <div>
-            <Image src={bottleFlat} alt="Wraparound bottle label flat artwork" class="w-full rounded-token" />
-            <p class="font-medium text-label-lg text-stone-700 mt-3">Wraparound Bottle Label</p>
-            <p class="text-label text-stone-500 mt-1">
-              Wraparound label for the primary bottle. Designed to the exact cylinder
-              circumference with correct overlap and bleed for the label printer.
-            </p>
-          </div>
-        </div>
+    <div>
+      <h3>Bottle — Interactive 3D</h3>
+      <div class="not-typeset mt-4 overflow-hidden rounded-xl" style="height: min(1000px, 90vh);">
+        <iframe
+          src="/sunqueen-bottle/index.html"
+          class="size-full border-0"
+          title="SunQueen bottle — interactive 3D viewer"
+        ></iframe>
       </div>
+      <p>Drag to rotate · Scroll to zoom</p>
+    </div>
+  </div>
 
-      <!-- Process -->
-      <div class="max-w-3xl mb-12">
-        <h2 class="mb-4">Process</h2>
-        <p class="mb-4 text-stone-700 leading-relaxed">
-          Starting from the lo-res logo file and the client's two hand-drawn sketches, I rebuilt the
-          logo as clean vector art, built out the typographic system, established the color palette,
-          and adapted the printer's dielines for all three components. Regulatory copy from the
-          client's Word document was typeset with production precision — correct point sizes for
-          principal display panel requirements, accurate net content statements, and correctly
-          ordered ingredient lists.
-        </p>
-        <p class="mb-4 text-stone-700 leading-relaxed">
-          Each piece went through three focused revision rounds. Feedback was incorporated cleanly
-          with no scope creep, and all files were supplied to the print vendors in their required
-          formats with correct color profiles, bleed, and trap settings.
-        </p>
-      </div>
+  <div>
+    <h2>Result</h2>
+    <p>
+      All three packaging components were delivered press-ready within the project timeline and
+      budget. The client, the private label manufacturer, and the print vendors approved the files
+      without issue. The early-stage 3D visualizations were called out specifically as a value-add —
+      sharing them during the design process gave the client a way to understand the packaging
+      structure and panel layout long before final art or physical samples existed.
+    </p>
+  </div>
 
+  <div>
+    <h2>Client Love</h2>
+    <blockquote>
+      <p>&ldquo;We love the carton!&rdquo;</p>
+      <footer>
+        &mdash; Owner, SunQueen Sunscreen (<a href="https://www.instagram.com/sunqueen_spf/" target="_blank" rel="noopener">@sunqueen_spf</a> on Instagram)
+      </footer>
+    </blockquote>
+    <p>
+      She liked it enough to feature it on her own feed — which, for a packaging designer, might
+      be the best review there is.
+    </p>
+  </div>
 
-      <!-- 3D Visualizations -->
-      <div class="mb-12">
-        <h2 class="mb-2">3D Client Visualizations</h2>
-        <p class="max-w-3xl text-stone-700 leading-relaxed mb-8">
-          Early in the project — before final art was complete — I built interactive 3D renderings
-          of the carton and bottle and delivered them to the client. These were not finished artwork;
-          they were visualization tools to help the client understand the spatial layout and panel
-          relationships before committing to a direction. Being able to rotate and inspect the
-          packaging in context made the review process faster and reduced the back-and-forth
-          that typically comes from evaluating flat print files alone.
-        </p>
-
-        <!-- Carton — inlined CSS 3D -->
-        <div class="mb-8">
-          <p class="text-label-lg font-semibold text-stone-500 uppercase tracking-section mb-3">
-            Primary Carton — Interactive 3D
-          </p>
-          <div class="sq-carton-wrap rounded-token overflow-hidden">
-            <div class="sq-stage" id="sq-stage">
-              <div class="sq-shadow"></div>
-              <div class="sq-cube" id="sq-cube">
-                <div class="sq-face sq-front"><img src="/sunqueen-carton/front.png" alt="Carton front panel"></div>
-                <div class="sq-face sq-back"><img src="/sunqueen-carton/back.png" alt="Carton back panel"></div>
-                <div class="sq-face sq-right"><img src="/sunqueen-carton/side1.png" alt="Carton side panel"></div>
-                <div class="sq-face sq-left"><img src="/sunqueen-carton/side2.png" alt="Carton side panel"></div>
-                <div class="sq-face sq-top"><img src="/sunqueen-carton/top.png" alt="Carton top panel"></div>
-                <div class="sq-face sq-bottom"><img src="/sunqueen-carton/bottom.png" alt="Carton bottom panel"></div>
-              </div>
-            </div>
-          </div>
-          <p class="text-label text-stone-400 mt-2">Drag to rotate · Scroll to zoom</p>
-        </div>
-
-        <!-- Bottle — Three.js (large self-contained file, iframe is appropriate) -->
-        <div class="mb-8">
-          <p class="text-label-lg font-semibold text-stone-500 uppercase tracking-section mb-3">
-            Bottle — Interactive 3D
-          </p>
-          <div class="rounded-token overflow-hidden" style="height: min(1000px, 90vh);">
-            <iframe
-              src="/sunqueen-bottle/index.html"
-              class="w-full h-full border-0"
-              title="SunQueen bottle — interactive 3D viewer"
-            ></iframe>
-          </div>
-          <p class="text-label text-stone-400 mt-2">Drag to rotate · Scroll to zoom</p>
-        </div>
-      </div>
-
-      <!-- Result -->
-      <div class="max-w-3xl mb-12">
-        <h2 class="mb-4">Result</h2>
-        <p class="text-stone-700 leading-relaxed">
-          All three packaging components were delivered press-ready within the project timeline and
-          budget. The client, the private label manufacturer, and the print vendors approved the files
-          without issue. The early-stage 3D visualizations were called out specifically as a value-add —
-          sharing them during the design process gave the client a way to understand the packaging
-          structure and panel layout long before final art or physical samples existed.
-        </p>
-      </div>
-
-      <!-- Client Love -->
-      <div class="max-w-3xl mb-12">
-        <h2 class="mb-4">Client Love</h2>
-        <blockquote class="p-6 rounded-token bg-gray-200">
-          <p class="text-body text-band mb-3">&ldquo;We love the carton!&rdquo;</p>
-          <footer class="text-label-lg text-stone-600">
-            &mdash; Owner, SunQueen Sunscreen (<a href="https://www.instagram.com/sunqueen_spf/" target="_blank" rel="noopener" class="underline hover:text-band">@sunqueen_spf</a> on Instagram)
-          </footer>
-        </blockquote>
-        <p class="text-stone-700 leading-relaxed mt-4">
-          She liked it enough to feature it on her own feed — which, for a packaging designer, might
-          be the best review there is.
-        </p>
-      </div>
-
-      <!-- Instagram Video -->
-      <div class="max-w-xl mx-auto mb-12">
-        <blockquote
-          class="instagram-media"
-          data-instgrm-permalink="https://www.instagram.com/p/Dcs-eDwxrV2/"
-          data-instgrm-version="14"
-          style="background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:540px; min-width:326px; padding:0; width:100%;"
-        >
-          <a href="https://www.instagram.com/p/Dcs-eDwxrV2/" target="_blank" rel="noopener"></a>
-        </blockquote>
-        <script async src="//www.instagram.com/embed.js"></script>
-      </div>
-
-    </section>
-    <Back next="/work/juice" />
-  </ThinnerContent>
-</Base>
+  <div class="not-typeset mx-auto mt-8 max-w-xl">
+    <blockquote
+      class="instagram-media"
+      data-instgrm-permalink="https://www.instagram.com/p/Dcs-eDwxrV2/"
+      data-instgrm-version="14"
+      style="background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:540px; min-width:326px; padding:0; width:100%;"
+    >
+      <a href="https://www.instagram.com/p/Dcs-eDwxrV2/" target="_blank" rel="noopener"></a>
+    </blockquote>
+    <script async src="//www.instagram.com/embed.js"></script>
+  </div>
+</Work>
 
 <style>
   .sq-carton-wrap {

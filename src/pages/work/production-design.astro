@@ -1,8 +1,6 @@
 ---
-import Base from "../../layouts/Base.astro";
-import ThinnerContent from "../../components/ThinnerContent.astro";
+import Work from "../../layouts/Work.astro";
 import { Image } from "astro:assets";
-import Back from "../../components/Back.astro";
 import martinellisHero from "../../assets/Martinellis-bottles2.png";
 import livlett from "../../assets/livlett_377.jpg";
 import loungelizard from "../../assets/loungelizard.jpg";
@@ -15,67 +13,55 @@ import fleurDeLis from "../../assets/Fleur0de-Lis-BOX.jpg";
 const title = "Production Design";
 ---
 
-<Base title={title}>
-  <ThinnerContent>
-    <section class="mb-8">
-      <h1 class="my-8">{title}</h1>
-      <Image
-        src={martinellisHero}
-        alt="Martinelli’s Bottles"
-        class="mb-8 rounded-token"
-      />
-      <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
-        <Image src={livlett} alt="Living Lettuce Label" class="rounded-token" />
-        <Image
-          src={loungelizard}
-          alt="Lounge Lizard Packaging"
-          class="rounded-token"
-        />
-        <Image
-          src={martinellis_377}
-          alt="Martinelli’s Bottles"
-          class="rounded-token"
-        />
-        <Image src={sol} alt="SOL Sunflower Beverage" class="rounded-token" />
-        <Image
-          src={spk_lemonade}
-          alt="Martinelli’s Sparkling Lemonade"
-          class="rounded-token"
-        />
-        <Image
-          src={martinellisThumb}
-          alt="Martinelli’s Fruit Virtues"
-          class="rounded-token"
-        />
-      </div>
-      <Image
-        src={fleurDeLis}
-        alt="Fleur-de-Lis Box"
-        class="mt-8 mb-8 rounded-token w-full"
-      />
-      <p class="mb-4 max-w-3xl">
-        This work represents the full design-to-production pipeline — from
-        creative handoff to press-ready delivery. Working at McDill Associates,
-        I received approved concept designs from the creative team and adapted
-        them into final production-ready mechanicals: resolving dieline
-        conflicts, managing color across materials and print processes, and
-        ensuring every element met vendor and press specifications.
-      </p>
-      <p class="mb-4 max-w-3xl">
-        For multi-SKU product lines, I built the master artwork template from
-        the original approved design, then executed the full SKU rollout —
-        producing every flavor, size, and variant as a brand-compliant,
-        production-accurate file. This templated production approach maintains
-        strict visual consistency and brand standards across the entire line
-        while delivering print-ready files at volume, on deadline.
-      </p>
-      <p class="mb-8 max-w-3xl">
-        Additional scope included FDA-compliant information panel development —
-        nutrition facts, ingredient statements, and regulatory copy — set with
-        production precision and verified against label requirements before
-        final press submission.
-      </p>
-    </section>
-    <Back next="/work/california-magazine" />
-  </ThinnerContent>
-</Base>
+<Work title={title} next="/work/california-magazine">
+  <Image
+    src={martinellisHero}
+    alt="Martinelli’s Bottles"
+  />
+  <div class="columns" data-cols="3">
+    <Image src={livlett} alt="Living Lettuce Label" />
+    <Image
+      src={loungelizard}
+      alt="Lounge Lizard Packaging"
+    />
+    <Image
+      src={martinellis_377}
+      alt="Martinelli’s Bottles"
+    />
+    <Image src={sol} alt="SOL Sunflower Beverage" />
+    <Image
+      src={spk_lemonade}
+      alt="Martinelli’s Sparkling Lemonade"
+    />
+    <Image
+      src={martinellisThumb}
+      alt="Martinelli’s Fruit Virtues"
+    />
+  </div>
+  <Image
+    src={fleurDeLis}
+    alt="Fleur-de-Lis Box"
+  />
+  <p>
+    This work represents the full design-to-production pipeline — from
+    creative handoff to press-ready delivery. Working at McDill Associates,
+    I received approved concept designs from the creative team and adapted
+    them into final production-ready mechanicals: resolving dieline
+    conflicts, managing color across materials and print processes, and
+    ensuring every element met vendor and press specifications.
+  </p>
+  <p>
+    For multi-SKU product lines, I built the master artwork template from
+    the original approved design, then executed the full SKU rollout —
+    producing every flavor, size, and variant as a brand-compliant,
+    production-accurate file. This templated production approach maintains
+    strict visual consistency and brand standards across the entire line
+    while delivering print-ready files at volume, on deadline.
+  </p>
+  <p>
+    Additional scope included FDA-compliant information panel development —
+    nutrition facts, ingredient statements, and regulatory copy — set with
+    production precision and verified against label requirements before
+    final press submission.
+  </p>
+</Work>

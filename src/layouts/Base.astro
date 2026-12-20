@@ -1,11 +1,22 @@
 ---
-const { title, fullBleed = false } = Astro.props;
-const fullTitle = title.includes("O’Leary") ? title : `${title} — Matthew O’Leary`;
+import "@fontsource-variable/geist";
+import "../styles/main.css";
+import { SEO } from "astro-seo";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
 
-// Shared social/search copy. ogImage must be 1200×630 at public/images/og-image.jpg.
+// Pass `description` for pages that need their own search/social copy.
+// `hideNav` is for standalone landing pages. `noindex` also leaves out analytics.
+const { title, description, hideNav = false, noindex = false } = Astro.props;
+
 const siteTitle = "Matthew O’Leary | Production Designer & Manager for Magazines, Books, Packaging & Print";
 const siteDescription = "Santa Cruz production designer for California magazine. Taking on contract or project work: editorial, books, packaging, prepress.";
+// 1200×630, at public/images/og-image.jpg
 const ogImage = "https://mattoleary.design/images/og-image.jpg";
+
+const fullTitle = title.includes("O’Leary") ? title : `${title} — Matthew O’Leary`;
+const socialTitle = description ? title : siteTitle;
+const pageDescription = description ?? siteDescription;
 
 const personSchema = {
   "@context": "https://schema.org",
@@ -18,131 +29,52 @@ const personSchema = {
   url: "https://mattoleary.design",
   sameAs: ["https://www.linkedin.com/in/matt-oleary/"],
 };
-import "../styles/main.css";
-import Nav from "../components/Nav.astro";
-import Footer from "../components/Footer.astro";
-import "@fontsource-variable/hanken-grotesk";
-import "@fontsource/lora/400-italic.css";
-import { ClientRouter } from "astro:transitions";
-import { SEO } from "astro-seo";
 ---
 
 <html lang="en">
   <head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-R5KX3494C0"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-R5KX3494C0');
-    </script>
-
+    <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <SEO
       title={fullTitle}
-      description={siteDescription}
+      description={pageDescription}
+      noindex={noindex}
       openGraph={{
-        basic: {
-          title: siteTitle,
-          type: "website",
-          image: ogImage,
-        },
-        optional: {
-          description: siteDescription,
-        },
+        basic: { title: socialTitle, type: "website", image: ogImage },
+        optional: { description: pageDescription },
       }}
       twitter={{
         card: "summary_large_image",
-        title: siteTitle,
-        description: siteDescription,
+        title: socialTitle,
+        description: pageDescription,
         image: ogImage,
-      }}
-      extend={{
-        link: [{ rel: "icon", href: "/favicon.ico" }],
       }}
     />
     <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
-    <link rel="sitemap" href="/sitemap-index.xml" />
 
-    <meta charset="utf-8" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="icon" href="/favicon.ico" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="generator" content={Astro.generator} />
 
-    <ClientRouter />
+    {!noindex && (
+      <>
+        <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-R5KX3494C0"></script>
+        <script is:inline>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-R5KX3494C0');
+        </script>
+      </>
+    )}
   </head>
-  <body>
-    <div class="flex flex-col min-h-screen justify-between w-full">
-      <header class="w-full"><Nav /></header>
-
-      <main
-        class="mb-auto w-full flex justify-center"
-        transition:animate="fade"
-      >
-        {fullBleed ? (
-          <div class="w-full"><slot /></div>
-        ) : (
-          <div class="w-full max-w-7xl px-2 md:px-4">
-            <slot />
-          </div>
-        )}
-      </main>
-      <Footer />
-    </div>
-  <script>
-  // Reloading the page should start at the top, not wherever the browser last had you scrolled to
-  if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
-    history.scrollRestoration = 'manual';
-    window.scrollTo(0, 0);
-  }
-
-  // Scroll-triggered animations
-  const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-  };
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-      }
-    });
-  }, observerOptions);
-
-  // Observe all elements with animate-on-scroll class
-  document.querySelectorAll('.animate-on-scroll').forEach(el => {
-    observer.observe(el);
-  });
-
-  // Re-run on page transitions
-  document.addEventListener('astro:page-load', () => {
-    document.querySelectorAll('.animate-on-scroll').forEach(el => {
-      observer.observe(el);
-    });
-  });
-
-  // Style apostrophe in "I'm" with adjusted spacing
-  function styleApostrophes() {
-    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    const textNodes = [];
-    while (walker.nextNode()) textNodes.push(walker.currentNode);
-
-    textNodes.forEach(node => {
-      if (node.nodeValue && /I\u2019m/.test(node.nodeValue) && node.parentElement?.tagName !== 'SCRIPT' && node.parentElement?.tagName !== 'STYLE') {
-        const span = document.createElement('span');
-        span.innerHTML = node.nodeValue.replace(/I\u2019m/g, 'I<span class="apos">\u2019</span>m');
-        node.parentNode?.replaceChild(span, node);
-      }
-    });
-  }
-
-  styleApostrophes();
-  document.addEventListener('astro:page-load', styleApostrophes);
-</script>
-</body>
+  <body class="flex min-h-svh flex-col font-sans antialiased">
+    {!hideNav && <Nav />}
+    <main class="flex-1"><slot /></main>
+    <Footer />
+  </body>
 </html>

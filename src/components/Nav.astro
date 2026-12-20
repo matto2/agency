@@ -1,80 +1,15 @@
 ---
-import Logo from "./Logo.astro";
+const onContact = Astro.url.pathname.startsWith("/contact");
 ---
 
-<nav class="pt-5 pb-3 md:pt-8 md:pb-6 px-4 flex flex-col items-center gap-3 md:gap-5 relative z-50">
-  <Logo />
-  <div class="flex flex-wrap justify-center items-center md:gap-x-2 gap-y-1 text-ink caps">
-    <a href="/#work" class="nav-link">Work</a>
-    <a href="/#about" class="nav-link">About</a>
-    <a href="/OLeary_Resume.pdf" target="_blank" class="nav-link">Résumé</a>
-    <a href="/contact" data-link="contact" class="btn-highlight ml-2">Contact</a>
-  </div>
-</nav>
-
-<script>
-  document.addEventListener("DOMContentLoaded", () => {
-    const setActiveNavLink = () => {
-      const navLinks = document.querySelectorAll("nav a");
-      const currentPath = window.location.pathname;
-
-      navLinks.forEach((link) => {
-        const anchor = link as HTMLAnchorElement;
-        const linkPath = new URL(anchor.href).pathname;
-        const dataLink = anchor.getAttribute("data-link");
-
-        anchor.classList.remove("active");
-        if (anchor.hash || linkPath.endsWith(".pdf")) return;
-
-        if (currentPath.startsWith(`/${dataLink}`)) {
-          anchor.classList.add("active");
-        } else if (linkPath === currentPath) {
-          anchor.classList.add("active");
-        }
-      });
-    };
-
-    setActiveNavLink();
-
-    document.addEventListener("astro:after-swap", setActiveNavLink);
-    window.addEventListener("popstate", setActiveNavLink);
-
-    const originalPushState = history.pushState;
-    history.pushState = function (...args) {
-      originalPushState.apply(this, args);
-      window.dispatchEvent(new Event("pushstate"));
-      window.dispatchEvent(new Event("locationchange"));
-    };
-
-    const originalReplaceState = history.replaceState;
-    history.replaceState = function (...args) {
-      originalReplaceState.apply(this, args);
-      window.dispatchEvent(new Event("replacestate"));
-      window.dispatchEvent(new Event("locationchange"));
-    };
-
-    window.addEventListener("locationchange", setActiveNavLink);
-  });
-</script>
-
-<style>
-  .nav-link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    min-width: 44px;
-    padding: 0 0.75rem;
-    transition: color 0.2s ease;
-  }
-
-  .nav-link:hover,
-  .nav-link.active {
-    color: var(--color-link-hover);
-  }
-
-  .nav-link.active {
-    text-decoration: underline;
-    text-underline-offset: 6px;
-  }
-</style>
+<header class="border-b">
+  <nav class="mx-auto w-full max-w-6xl px-4 xl:px-0 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3" aria-label="Main">
+    <a href="/" class="text-lg font-semibold tracking-tight">Matthew O&rsquo;Leary</a>
+    <div class="-mx-2 flex items-center gap-1 sm:mx-0">
+      <a href="/#work" class="btn" data-variant="ghost">Work</a>
+      <a href="/#about" class="btn" data-variant="ghost">About</a>
+      <a href="/OLeary_Resume.pdf" target="_blank" class="btn" data-variant="ghost">Résumé</a>
+      <a href="/contact" class="btn" aria-current={onContact ? "page" : undefined}>Contact</a>
+    </div>
+  </nav>
+</header>

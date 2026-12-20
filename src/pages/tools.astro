@@ -1,19 +1,54 @@
 ---
 import Base from "../layouts/Base.astro";
-import AllTools from "../components/AllTools.astro";
-// import Breadcrumb from "../components/Breadcrumb.astro";
-import Back3 from "../components/Back3.astro";
+import { Image } from "astro:assets";
+import creativesuite from "../assets/creativesuite.svg";
+import figma from "../assets/figma.svg";
+import miro from "../assets/miro.svg";
+import astro from "../assets/astro.svg";
+import tailwindcss from "../assets/tailwindcss.svg";
+import vscode from "../assets/vscode.svg";
+import github from "../assets/github.svg";
+import chatgpt from "../assets/chatgpt.svg";
+import apple from "../assets/apple.svg";
+import netlify from "../assets/netlify.svg";
 
 const title = "My Favorite Tools";
+
+const tools = [
+  { img: creativesuite, alt: "Adobe Creative Suite logo", name: "Adobe Creative Suite", text: "The graphic design and photo-editing power house. I mostly use the big three—Photoshop, Illustrator, and InDesign—but also use other apps in the suite as needed." },
+  { img: figma, alt: "Figma logo", name: "Figma", text: "I use Figma to design prototypes and flows for web and mobile apps. Great for collaboration with other designers and developers, and also for testing the UI with customers." },
+  { img: miro, alt: "Miro logo", name: "Miro", text: "I like Miro for wireframing and low-fidelity prototyping." },
+  { img: astro, alt: "Astro logo", name: "Astro", text: "I use Astro (aka Astro.js) to build fast, performant, and SEO-optimized websites." },
+  { img: tailwindcss, alt: "Tailwind logo", name: "Tailwind", text: "I use Tailwind CSS to style websites efficiently." },
+  { img: vscode, alt: "Visual Studio Code logo", name: "Visual Studio Code", text: "For creating and editing code." },
+  { img: github, alt: "GitHub logo", name: "GitHub", text: "For version control and collaboration with others." },
+  { img: apple, alt: "Apple logo", name: "Apple", text: "MacbookPro for hardware + various Apple apps (daily Notes app user here)." },
+  { img: netlify, alt: "Netlify logo", name: "Netlify", text: "For hosting and deploying websites." },
+  { img: chatgpt, alt: "ChatGPT logo", name: "ChatGPT", text: "For quick answering questions and providing guidance." },
+];
 ---
 
-<Base title="My Favorite Tools">
-  <div class="max-w-4xl mx-4 2xl:mx-0">
-    <!-- <Breadcrumb /> -->
-
-    <Back3 />
-
-    <h1 class="my-8">{title}</h1>
-    <AllTools />
-  </div>
+<Base title={title}>
+  <section data-width="text">
+    <h1>{title}</h1>
+    <p>
+      Here are some of the tools I use in my design and development workflow.
+    </p>
+    <div>
+      {tools.map((tool) => (
+        <article class="item">
+          <figure data-variant="image"><Image src={tool.img} alt={tool.alt} width={48} /></figure>
+          <section>
+            <h2>{tool.name}</h2>
+            <p>{tool.text}</p>
+          </section>
+        </article>
+      ))}
+    </div>
+    <p>
+      Other tools I use include Microsoft Office apps, Google Workspace, Notion,
+      Stripe, Square, Netlify, as well as Wordpress and Shopify. My goal is to use
+      the best tools to create awesome designs and bring them to life.
+    </p>
+  </section>
 </Base>

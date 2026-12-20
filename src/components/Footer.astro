@@ -1,64 +1,31 @@
 ---
-import Logo from "./Logo.astro";
-
-// The hero photo credit only belongs on the home page, where the photo appears
+// The hero credit only belongs on the home page, where the image appears
 const isHomePage = Astro.url.pathname === "/";
+const link = "underline-offset-4 hover:text-primary hover:underline";
+const creditLink = "underline underline-offset-4 hover:text-primary";
 ---
 
-<footer class="bg-bg px-4 pt-14 pb-10 text-center">
-  <div class="max-w-container mx-auto flex flex-col items-center gap-6">
-    <Logo size="sm" />
-
-    <p class="m-0 text-body text-muted">
-      Now booking contract, retainer, and project-based production work.
-    </p>
-
-    <ul class="list-none m-0 p-0 flex flex-wrap justify-center caps text-ink">
-      <li><a href="/" class="footer-link">Home</a></li>
-      <li><a href="/contact" class="footer-link">Contact</a></li>
-      <li><a href="mailto:matt@mattoleary.design" class="footer-link">Email Matt</a></li>
-      <li><a href="tel:8312752566" class="footer-link">(831) 275-2566</a></li>
-      <li><a href="https://www.linkedin.com/in/matt-oleary/" class="footer-link">/in/matt-oleary</a></li>
+<footer class="border-t">
+  <div class="mx-auto w-full max-w-6xl px-4 xl:px-0 flex flex-col gap-4 py-10 text-sm text-muted-foreground">
+    <ul class="flex flex-wrap gap-x-6 gap-y-3 text-foreground">
+      <li><a href="/" class={link}>Home</a></li>
+      <li><a href="/contact" class={link}>Contact</a></li>
+      <li><a href="mailto:matt@mattoleary.design" class={link}>matt@mattoleary.design</a></li>
+      <li><a href="tel:8312752566" class={link}>(831) 275-2566</a></li>
+      <li><a href="https://www.linkedin.com/in/matt-oleary/" class={link}>LinkedIn</a></li>
     </ul>
-
-    <p class="photo-credit text-label text-muted m-0">
+    <p>Now booking contract, retainer, and project-based production work.</p>
+    <p>
+      &copy; <span id="copyright-year">{new Date().getFullYear()}</span> Matthew O&rsquo;Leary{" "}
       {isHomePage && (
-        <>
-          Hero photo by <a href="https://unsplash.com/@maxberg?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Maxim Berg</a> on <a href="https://unsplash.com/photos/a-multicolored-background-with-lines-of-different-colors-qsDfqZyTCAE?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
-          <span class="mx-2" aria-hidden="true">&middot;</span>
-        </>
+        <span class="block sm:inline">
+          <span class="hidden sm:inline" aria-hidden="true">&middot;</span> Photo by <a class={creditLink} href="https://unsplash.com/@magicpattern?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">MagicPattern</a> on <a class={creditLink} href="https://unsplash.com/photos/geometric-blue-and-white-triangle-pattern-KfFmwa7m5VQ?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+        </span>
       )}
-      &copy; <span class="copyright-year"></span> Matthew O&rsquo;Leary
     </p>
   </div>
 </footer>
 
 <script>
-  const setYear = () =>
-    document.querySelectorAll(".copyright-year").forEach((el) => {
-      el.textContent = new Date().getFullYear().toString();
-    });
-  setYear();
-  document.addEventListener("astro:page-load", setYear);
+  document.getElementById("copyright-year")!.textContent = String(new Date().getFullYear());
 </script>
-
-<style>
-  .footer-link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0 0.75rem;
-    transition: color 0.2s ease;
-  }
-  .footer-link:hover {
-    color: var(--color-link-hover);
-  }
-  .photo-credit a {
-    color: inherit;
-    text-decoration: underline;
-    text-underline-offset: 2px;
-  }
-  .photo-credit a:hover {
-    color: var(--color-link-hover);
-  }
-</style>

@@ -1,0 +1,17 @@
+---
+// Case-study page: title, plain HTML content styled by Basecoat's typeset, and prev/next links.
+import Base from "./Base.astro";
+
+const { title, next } = Astro.props;
+---
+
+<Base title={title}>
+  <section data-width="article">
+    <h1>{title}</h1>
+    <article class="typeset"><slot /></article>
+    <nav class="mt-12 flex justify-between border-t pt-6" aria-label="Projects">
+      <a href="/#work" class="btn" data-variant="outline">&larr; All work</a>
+      <a href={next} class="btn" data-variant="outline">Next project &rarr;</a>
+    </nav>
+  </section>
+</Base>
